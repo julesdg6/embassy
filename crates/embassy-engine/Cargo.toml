@@ -1,0 +1,15 @@
+[package]
+name = "embassy-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cpal = { workspace = true }
+crossbeam = { workspace = true }
+ringbuf = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+embassy-model = { path = "../embassy-model" }
+hound = "3.5"

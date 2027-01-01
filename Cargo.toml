@@ -1,0 +1,70 @@
+[workspace]
+members = [
+    "crates/embassy-engine",
+    "crates/embassy-model",
+    "crates/embassy-midi",
+    "crates/embassy-dsp",
+    "crates/embassy-ui",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Embassy Team"]
+
+[workspace.dependencies]
+# Audio I/O
+cpal = "0.15"
+midir = "0.10"
+
+# Sample loading
+hound = "3.5"
+
+# DSP
+fundsp = "0.18"
+dasp = "0.11"
+
+# Time-stretching / pitch-shifting
+rubberband = "0.6"
+libsamplerate = "0.3"
+
+# Concurrency
+crossbeam = "0.8"
+ringbuf = "0.4"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# UI
+egui = "0.29"
+eframe = "0.29"
+
+# Utilities
+anyhow = "1.0"
+thiserror = "2.0"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+[package]
+name = "embassy"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "embassy"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+crossbeam = { workspace = true }
+eframe = { workspace = true }
+egui = { workspace = true }
+embassy-engine = { path = "crates/embassy-engine" }
+embassy-midi = { path = "crates/embassy-midi" }
+embassy-ui = { path = "crates/embassy-ui" }

@@ -1,0 +1,13 @@
+[package]
+name = "embassy-midi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+midir = { workspace = true }
+crossbeam = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+embassy-engine = { path = "../embassy-engine" }
