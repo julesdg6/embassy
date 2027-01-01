@@ -1,6 +1,6 @@
 //! Clock: transport state and sample-accurate timing.
 
-use std::time::{Duration, Instant};
+use std::time::Instant;
 
 /// Transport states.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

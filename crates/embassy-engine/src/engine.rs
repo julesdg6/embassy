@@ -78,7 +78,7 @@ impl Engine {
     }
 
     /// Start the audio stream. This blocks until the stream is dropped.
-    pub fn start(mut self) -> Result<()> {
+    pub fn start(self) -> Result<()> {
         let mut clock = self.clock;
         let mut mixer = self.mixer;
         let mut sampler = self.sampler;

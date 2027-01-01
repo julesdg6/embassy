@@ -2,9 +2,7 @@
 
 use eframe::egui;
 use embassy_model::Project;
-use embassy_engine::{Engine, EngineCommand};
-use std::sync::Arc;
-use std::sync::Mutex;
+use embassy_engine::EngineCommand;
 
 /// Main application state.
 pub struct EmbassyApp {
@@ -24,7 +22,7 @@ enum View {
 }
 
 impl EmbassyApp {
-    pub fn new(cc: &eframe::CreationContext<'_>) -> Self {
+    pub fn new(_cc: &eframe::CreationContext<'_>) -> Self {
         // Create a default project with some starter patterns and tracks.
         let mut project = Project::new("New Project");
         
