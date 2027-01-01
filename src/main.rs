@@ -4,7 +4,6 @@
 
 use anyhow::Result;
 use embassy_engine::{AudioConfig, Engine};
-use embassy_midi::{BeatBoxMapper, MidiBackend, MidiMessage};
 use embassy_ui::EmbassyApp;
 
 fn main() -> Result<()> {

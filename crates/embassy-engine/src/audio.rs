@@ -2,8 +2,7 @@
 
 use anyhow::{Context, Result};
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
-use cpal::{SampleFormat, StreamConfig};
-use std::sync::Arc;
+use cpal::StreamConfig;
 
 /// Configuration for the audio output stream.
 #[derive(Debug, Clone)]

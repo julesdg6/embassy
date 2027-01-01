@@ -1,7 +1,5 @@
 //! Live looper: real-time loop recording and playback.
 
-use std::sync::{Arc, Mutex};
-
 /// A single loop layer.
 #[derive(Debug, Clone)]
 pub struct LoopLayer {
@@ -115,6 +113,7 @@ impl LoopLayer {
 }
 
 /// Multi-layer live looper.
+#[allow(dead_code)] // Fields reserved for future looper work (see issue #5).
 pub struct LiveLooper {
     layers: Vec<LoopLayer>,
     max_layers: usize,

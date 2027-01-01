@@ -135,7 +135,7 @@ impl Sampler {
 
     /// Trigger a sample by id at a given velocity.
     pub fn trigger(&mut self, id: &str, velocity: f32) {
-        if let Some(sample) = self.samples.get(id) {
+        if let Some(_sample) = self.samples.get(id) {
             tracing::debug!("Triggering sample '{}' at velocity {}", id, velocity);
             
             // Stop any existing voice for this sample.
