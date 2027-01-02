@@ -1,7 +1,12 @@
 //! Effects chain: reverb, delay, filter, distortion using fundsp.
+//!
+//! Note: the fundsp unit graphs are not wired in yet — every effect below is
+//! still a stub (see issue #4). fundsp 0.18 renamed the old `hacker64` module
+//! to `hacker` (64-bit internal state, 32-bit interface); when the effects are
+//! implemented, import `fundsp::hacker::*` here.
 
-use fundsp::hacker64::*;
-use fundsp::prelude::*;
+// use fundsp::hacker::*;   // enabled when effect DSP is implemented (#4)
+// use fundsp::prelude::*;  // enabled when effect DSP is implemented (#4)
 
 /// An effect in the chain.
 #[derive(Debug, Clone)]
@@ -65,7 +70,7 @@ impl EffectsChain {
     }
 
     /// Process a buffer through the effects chain using fundsp.
-    pub fn process(&mut self, buffer: &mut [f32], sample_rate: u32) {
+    pub fn process(&mut self, _buffer: &mut [f32], sample_rate: u32) {
         if self.bypassed || self.effect_configs.is_empty() {
             return;
         }
@@ -82,7 +87,7 @@ impl EffectsChain {
                     tracing::debug!("Applying filter: {}Hz, Q={}", cutoff_hz, q);
                     // TODO: Actually apply using fundsp's processing model
                 }
-                Effect::Delay { time_ms, feedback, mix } => {
+                Effect::Delay { time_ms, feedback, mix: _mix } => {
                     let delay_samples = (sample_rate as f32 * time_ms / 1000.0) as usize;
                     tracing::debug!("Applying delay: {} samples, fb={}", delay_samples, feedback);
                     // TODO: Implement using fundsp's delay unit
